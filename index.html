@@ -3,47 +3,557 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hasith ට ප්‍රේමයෙන්</title>
+    <title>Love You Hasith ❤️</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            color: white;
-            padding: 50px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 0, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(10, 10, 10, 0.8);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid #ff0033;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 51, 0.3),
+                inset 0 0 20px rgba(255, 0, 51, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 51, 0.1), transparent);
+            animation: shine 6s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(360deg); }
+        }
+
         .heart {
             font-size: 100px;
-            color: red;
             animation: heartbeat 1.5s infinite;
+            text-shadow: 
+                0 0 20px #ff0033,
+                0 0 40px #ff0033,
+                0 0 60px #ff0033;
+            filter: drop-shadow(0 0 10px #ff0033);
+            margin-bottom: 20px;
         }
+
         @keyframes heartbeat {
             0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            75% { transform: scale(1.1); }
             100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 4em;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ff0033, #ff6699);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #ff6699;
+            text-shadow: 0 0 10px rgba(255, 102, 153, 0.5);
+        }
+
+        /* Quotes Section */
+        .quotes-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .quote-card {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #ff0033;
+            box-shadow: 
+                0 0 20px rgba(255, 0, 51, 0.2),
+                inset 0 0 15px rgba(255, 0, 51, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 51, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .quote-card:hover::before {
+            left: 100%;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 51, 0.4),
+                inset 0 0 20px rgba(255, 0, 51, 0.2);
+        }
+
+        .quote-text {
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: #ff0033;
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            font-size: 1.1em;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            margin: 60px 0;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #ff0033, #ff3366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.3);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 180px;
+            background: linear-gradient(135deg, #1a1a1a, #2a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            transition: all 0.3s ease;
+            border: 1px solid #ff0033;
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.2);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 51, 0.6),
+                0 0 60px rgba(255, 0, 51, 0.3);
+            z-index: 10;
+        }
+
+        /* Love Messages */
+        .messages-section {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 50px 0;
+            text-align: center;
+            border: 1px solid #ff0033;
+            box-shadow: 
+                0 0 40px rgba(255, 0, 51, 0.3),
+                inset 0 0 30px rgba(255, 0, 51, 0.1);
+            position: relative;
+        }
+
+        .dynamic-message {
+            font-size: 2.2em;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            background: linear-gradient(45deg, #ff0033, #ff6699);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.3);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            background: rgba(10, 10, 10, 0.9);
+            border-radius: 20px;
+            border: 1px solid #ff0033;
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.2);
+        }
+
+        .special-heart {
+            color: #ff0033;
+            font-size: 3em;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 
+                0 0 20px #ff0033,
+                0 0 40px #ff0033;
+            margin-bottom: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        .footer p {
+            margin: 10px 0;
+            color: #ff6699;
+            text-shadow: 0 0 10px rgba(255, 102, 153, 0.3);
+        }
+
+        /* Neon Border Animation */
+        .neon-border {
+            position: relative;
+            padding: 2px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #ff0033, #ff3366, #ff0033);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .subtitle { font-size: 1.3em; }
+            .heart { font-size: 70px; }
+            .dynamic-message { font-size: 1.6em; }
+            .gallery-title { font-size: 2.2em; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff0033, #ff3366);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ff3366, #ff6699);
         }
     </style>
 </head>
 <body>
-    <div class="heart">❤️</div>
-    <h1>Hasith, I Love You! 💖</h1>
-    <p>You mean the world to me! 🌍</p>
-    <p>This website is dedicated to express my love for you! 💕</p>
-    
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="heart">💖</div>
+            <h1>MY DEAREST HASITH</h1>
+            <p class="subtitle">You Complete My Universe 🌌</p>
+        </div>
+
+        <!-- Dynamic Message Section -->
+        <div class="messages-section">
+            <div class="dynamic-message" id="dynamicMessage">
+                Your Love Lights Up My World! ✨
+            </div>
+        </div>
+
+        <!-- Quotes Section -->
+        <div class="quotes-section">
+            <div class="quote-card">
+                <div class="quote-text">"In your eyes, I found my soul. In your heart, I found my love."</div>
+                
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"I love you not only for what you are, but for what I am when I am with you."</div>
+
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"You are my sun, my moon, and all my stars."</div>
+                
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"If I know what love is, it is because of you."</div>
+                
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <h2 class="gallery-title">SYMBOLS OF OUR LOVE</h2>
+            <div class="gallery">
+                <div class="gallery-item">😘 </div>
+                <div class="gallery-item">🌹</div>
+                <div class="gallery-item">💞</div>
+                <div class="gallery-item">✨</div>
+                <div class="gallery-item">🥰</div>
+                <div class="gallery-item">💘</div>
+                <div class="gallery-item">🌠</div>
+                <div class="gallery-item">💍</div>
+            </div>
+        </div>
+
+        <!-- More Quotes -->
+        <div class="quotes-section">
+            <div class="quote-card">
+                <div class="quote-text">"To the world you may be one person, but to one person you are the world."</div>
+                
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"I need you like a heart needs a beat."</div>
+                
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"Your love is all I need to feel complete."</div>
+                
+            </div>
+        </div>
+
+        <!-- Special Message Section -->
+        <div class="messages-section">
+            <div class="special-heart">💝</div>
+            <h2 style="color: #ff3366; margin-bottom: 20px; text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);">
+                Forever Yours
+            </h2>
+            <p style="font-size: 1.3em; line-height: 1.6; color: #ff6699;">
+                Every moment with you is a treasure I'll cherish forever. 
+                Your smile is my sunshine, your love is my strength, and your heart is my home. 
+                I promise to love you today, tomorrow, and for all eternity. 💫
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="special-heart">💖</div>
+            <p style="font-size: 1.4em; font-weight: bold; margin-bottom: 15px;">
+                Created With Eternal Love For My Hasith
+            </p>
+            <p>You are loved beyond words, beyond time, beyond everything! 🌟</p>
+            <p style="margin-top: 20px; color: #ff3366; font-size: 1.1em;">
+                Always and Forever 💕
+            </p>
+        </div>
+    </div>
+
     <script>
-        // Simple animation
+        // Dynamic Messages with neon effect
         const messages = [
-            "You are amazing! ✨",
-            "My heart beats for you! 💓",
-            "You're my everything! 🌟",
-            "I adore you! 💫"
+            "You are my everything! 🌟",
+            "My heart beats only for you! 💓",
+            "You make my soul dance! 💃",
+            "I adore you endlessly! 💫",
+            "You complete my world! 🌍",
+            "My love for you grows daily! 🌱",
+            "You are my sunshine! ☀️",
+            "I'm blessed to have you! 🍀",
+            "You are my dream! 🌈",
+            "My soulmate forever! 💖",
+            "Every moment is magical! ✨",
+            "You are my happiness! 😊"
         ];
-        
-        let index = 0;
-        setInterval(() => {
-            document.querySelector('p').textContent = messages[index];
-            index = (index + 1) % messages.length;
-        }, 3000);
+
+        let messageIndex = 0;
+        const messageElement = document.getElementById('dynamicMessage');
+
+        function changeMessage() {
+            messageElement.style.opacity = '0';
+            messageElement.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                messageElement.textContent = messages[messageIndex];
+                messageElement.style.opacity = '1';
+                messageElement.style.transform = 'translateY(0)';
+                messageIndex = (messageIndex + 1) % messages.length;
+            }, 500);
+        }
+
+        // Change message every 4 seconds
+        setInterval(changeMessage, 4000);
+
+        // Interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const hearts = document.querySelectorAll('.heart, .special-heart');
+            const cards = document.querySelectorAll('.quote-card, .gallery-item');
+            
+            // Heart click effects
+            hearts.forEach(heart => {
+                heart.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.3)';
+                    this.style.filter = 'drop-shadow(0 0 30px #ff0033)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.filter = '';
+                    }, 300);
+                });
+            });
+
+            // Card hover effects
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '100';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '';
+                });
+            });
+
+            // Create floating neon hearts
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                const hearts = ['💖', '💝', '💘', '💕', '💓', '💗'];
+                const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                heart.innerHTML = randomHeart;
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                heart.style.opacity = '0.8';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                heart.style.textShadow = `0 0 20px #ff0033, 0 0 40px #ff0033`;
+                heart.style.animation = `floatUp ${Math.random() * 4 + 3}s linear forwards`;
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 6000);
+            }
+
+            // Add CSS for floating animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatUp {
+                    0% { 
+                        transform: translateY(0) rotate(0deg) scale(1);
+                        opacity: 0.8;
+                    }
+                    50% { 
+                        opacity: 1;
+                    }
+                    100% { 
+                        transform: translateY(-120vh) rotate(360deg) scale(0.5);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Create floating hearts
+            setInterval(createFloatingHeart, 1500);
+
+            // Initial floating hearts
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createFloatingHeart, i * 300);
+            }
+        });
+
+        // Add background particles effect
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.style.position = 'fixed';
+            particlesContainer.style.top = '0';
+            particlesContainer.style.left = '0';
+            particlesContainer.style.width = '100%';
+            particlesContainer.style.height = '100%';
+            particlesContainer.style.pointerEvents = 'none';
+            particlesContainer.style.zIndex = '-1';
+            document.body.appendChild(particlesContainer);
+
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `rgba(255, 0, 51, ${Math.random() * 0.3})`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.animation = `floatParticle ${Math.random() * 20 + 10}s linear infinite`;
+                particlesContainer.appendChild(particle);
+            }
+
+            const particleStyle = document.createElement('style');
+            particleStyle.textContent = `
+                @keyframes floatParticle {
+                    0% { transform: translateY(0) translateX(0); }
+                    25% { transform: translateY(-100px) translateX(100px); }
+                    50% { transform: translateY(-200px) translateX(-50px); }
+                    75% { transform: translateY(-100px) translateX(-100px); }
+                    100% { transform: translateY(0) translateX(0); }
+                }
+            `;
+            document.head.appendChild(particleStyle);
+        }
+
+        createParticles();
     </script>
 </body>
 </html>
